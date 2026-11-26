@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Medicine Expiry Awareness Portal</title>
+<style>
+/* ===== Medicine Expiry Awareness Portal - style.css ===== */
+/* 1. Variables */
+:root{--blue:#0b4f9c;--navy:#0a2a52;--green:#2f8f5b;--soft:#e8f5ee;--sky:#eef5fd;--ink:#1d2b3a;--white:#fff;--warn:#fff4d6;--warn-b:#b26a00;--r:16px;--shadow:0 4px 14px rgba(10,42,82,.12)}
+/* 2. Base */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Verdana,Arial,sans-serif;font-size:1.1rem;line-height:1.7;color:var(--ink);background:var(--white)}
+h1,h2,h3{color:var(--navy);line-height:1.25;margin:0 0 .6em}
+h1{font-size:clamp(2rem,5vw,3rem)}h2{font-size:clamp(1.5rem,3.5vw,2rem)}h3{font-size:1.25rem}
+a{color:var(--blue)}
+img{max-width:100%;height:auto}
+.wrap{width:min(1100px,92%);margin:0 auto}
+.center{text-align:center}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:99}
+:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+/* 3. Header and navigation */
+.site-header{background:var(--white);box-shadow:var(--shadow);position:sticky;top:0;z-index:10}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.2}
+.nav-links{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
+.nav-links a{display:block;padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--navy);font-size:.95rem;font-weight:600;transition:background .25s,color .25s}
+.nav-links a:hover,.nav-links a.active{background:var(--blue);color:var(--white)}
+.menu-toggle,.menu-btn{display:none}
+/* 4. Hero */
+.hero{background:linear-gradient(135deg,#dff0ff 0%,var(--soft) 100%);padding:70px 0}
+.hero-inner{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center}
+.hero-art{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:3rem;text-align:center}
+.hero-art span{background:var(--white);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);transition:transform .3s}
+.hero-art span:hover{transform:translateY(-6px)}
+.page-hero{background:linear-gradient(135deg,var(--blue),#1b7a8c);padding:44px 0}
+.page-hero h1,.page-hero p{color:var(--white);margin:0}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--blue);color:var(--white);padding:12px 26px;border:2px solid var(--blue);border-radius:999px;font-size:1rem;font-weight:700;text-decoration:none;cursor:pointer;transition:background .25s,transform .25s}
+.btn:hover{background:var(--navy);transform:translateY(-2px)}
+.btn-light{background:var(--white);color:var(--blue)}.btn-light:hover{background:var(--sky)}
+/* 5. Sections and grids */
+.section{padding:56px 0}.alt{background:var(--sky)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:20px}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.card{background:var(--white);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);border-top:5px solid var(--green);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 24px rgba(10,42,82,.2)}
+.card p{margin:0}.icon{font-size:2.4rem;line-height:1;margin-bottom:8px}
+.tick{list-style:none;padding:0;margin:0}
+.tick li{position:relative;padding-left:34px;margin-bottom:12px}
+.tick li::before{content:"\2713";position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-size:.85rem;text-align:center;line-height:24px}
+.note{font-size:.95rem;color:#44566b}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:20px}
+.stat{background:var(--soft);border-radius:var(--r);padding:22px;text-align:center}
+.stat strong{display:block;font-size:2.4rem;color:var(--blue)}
+.sample{background:var(--white);border:2px dashed var(--blue);border-radius:var(--r);padding:20px}
+.sample p{margin:0 0 6px}.sample-tag{font-size:.85rem;color:var(--green);font-weight:700}
+/* 6. Warning banners */
+.banner{display:flex;gap:14px;align-items:flex-start;border-radius:var(--r);padding:18px 20px;margin-top:20px}
+.banner p{margin:0}.b-icon{font-size:1.6rem}
+.banner.warn{background:var(--warn);border-left:8px solid var(--warn-b)}
+.banner.info{background:var(--soft);border-left:8px solid var(--green)}
+/* 7. FAQ and form */
+.faq{background:var(--white);border-radius:12px;padding:14px 18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.faq p{margin:10px 0 0}
+.form{background:var(--white);padding:24px;border-radius:var(--r);box-shadow:var(--shadow)}
+.form label{display:block;font-weight:700;margin:12px 0 4px;color:var(--navy)}
+.form input,.form textarea{width:100%;padding:12px;font:inherit;border:2px solid #9db4cc;border-radius:10px;transition:border-color .25s}
+.form input:focus,.form textarea:focus{border-color:var(--blue);outline:none}
+.form .btn{margin-top:16px}
+/* 8. Footer */
+.site-footer{background:var(--navy);color:#e6eef8;padding-top:40px}
+.site-footer h2{color:#fff;font-size:1.2rem}.site-footer a{color:#cfe6ff}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.copy{text-align:center;margin:30px 0 0;padding:16px;border-top:1px solid #35527a;font-size:.9rem}
+/* 9. Responsive */
+@media (max-width:900px){
+  .hero-inner,.split{grid-template-columns:1fr}
+  .menu-btn{display:block;background:var(--blue);color:#fff;padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:700}
+  .site-header nav{display:none;width:100%}
+  .menu-toggle:checked ~ nav{display:block}
+  .nav-links{flex-direction:column}
+}
+@media (max-width:480px){body{font-size:1rem}.hero{padding:44px 0}.section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* single-file preview: show one page at a time */
+.pg{display:none}.pg:target,body:not(:has(.pg:target)) #home{display:block}
+
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+</style></head><body>
+
+<!-- Skip link for keyboard users -->
+<a class="skip" href="#main">Skip to content</a>
+<!-- Site header and navigation (same on every page) -->
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="#home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQb3J0YWwgbG9nbyI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzAiIGZpbGw9IiMwYjRmOWMiLz48cmVjdCB4PSIyNyIgeT0iMTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI0MCIgcng9IjUiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMiIgeT0iMjciIHdpZHRoPSI0MCIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjQ2IiByPSIxMSIgZmlsbD0iIzVjYjk3ZiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNNDEgNDZsNCA0IDctOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPgo=" alt="" width="44" height="44"><span>Medicine Expiry<br>Awareness Portal</span></a>
+    <!-- CSS-only mobile menu: checkbox toggles the links -->
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+    <label for="menu-toggle" class="menu-btn" aria-hidden="true">&#9776; Menu</label>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#medicine">Medicine Information</a></li>
+        <li><a href="#expiry">Expiry Awareness</a></li>
+        <li><a href="#storage">Safe Storage</a></li>
+        <li><a href="#disposal">Medicine Disposal</a></li>
+        <li><a href="#awareness">Health Awareness</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="pg" id="home">
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <h1>Check Before You Consume – Stay Safe with Medicine Awareness</h1>
+      <p>Medicines are only safe to use when they are within their expiry date, stored properly and used as the label and your healthcare professional advise. Learn the simple habits that keep your family safe.</p>
+      <div class="btn-row"><a class="btn" href="#expiry">Explore Now</a><a class="btn btn-light" href="#medicine">Learn More</a></div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><span>💊</span><span>🧴</span><span>📅</span><span>🩺</span></div>
+  </div>
+</section>
+<section class="section"><div class="wrap intro">
+  <h2>About this portal</h2>
+  <p>The Medicine Expiry Awareness Portal is an educational website for the general public, students, parents, senior citizens and community health groups. It explains how to find and read expiry dates, how to store medicines, how to dispose of expired ones and how to use medicines responsibly.</p>
+</div></section>
+<section class="section alt"><div class="wrap">
+  <h2 class="center">What you can explore</h2>
+  <div class="grid">
+      <article class="card"><div class="icon" aria-hidden="true">💊</div><h3>Medicine Information</h3><p>Learn about medicine types, labels, batch numbers and packaging.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">📅</div><h3>Expiry Awareness</h3><p>Understand manufacturing and expiry dates and how to read them.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">🏠</div><h3>Safe Storage</h3><p>Keep medicines in good condition and away from children.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">♻️</div><h3>Medicine Disposal</h3><p>Find out how to dispose of expired medicines responsibly.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">🩺</div><h3>Health Awareness</h3><p>Avoid common mistakes and know when to ask a professional.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">✉️</div><h3>Contact Us</h3><p>Send feedback through a simple practice form.</p></article>
+  </div>
+</div></section>
+<section class="section"><div class="wrap">
+  <h2 class="center">Why checking expiry dates is important</h2>
+  <div class="split">
+    <ul class="tick">
+      <li>An expired medicine may no longer work as intended, because the manufacturer cannot guarantee its quality after the expiry date.</li>
+      <li>Changes in some medicines over time can be harmful.</li>
+      <li>A quick check of the label takes only a few seconds.</li>
+      <li>Regular checks help you discard old medicines before they cause confusion.</li>
+    </ul>
+<div class="banner warn" role="note"><span class="b-icon" aria-hidden="true">⚠️</span><p><strong>Do not use expired medicines.</strong> If a product is damaged, looks different or you are unsure, ask a pharmacist.</p></div>
+  </div>
+</div></section>
+<section class="section alt"><div class="wrap">
+  <h2 class="center">Important medicine safety tips</h2>
+  <div class="grid">
+      <article class="card"><div class="icon" aria-hidden="true">👓</div><h3>Read the label</h3><p>Check the name, expiry date and storage instructions every time.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">📦</div><h3>Keep original packaging</h3><p>The pack carries the batch number, expiry date and instructions.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">🧒</div><h3>Out of children's reach</h3><p>Store all medicines where children cannot see or reach them.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">🤝</div><h3>Ask when unsure</h3><p>A pharmacist or doctor can answer your medicine questions.</p></article>
+  </div>
+</div></section>
+<section class="section"><div class="wrap">
+  <h2 class="center">Awareness at a glance</h2>
+  <p class="center note">Illustrative sample figures for design purposes only. They are not real statistics.</p>
+  <div class="stats">
+    <div class="stat"><strong>7</strong><span>Learning pages (sample)</span></div>
+    <div class="stat"><strong>5</strong><span>Medicine forms covered (sample)</span></div>
+    <div class="stat"><strong>10</strong><span>Checklist items (sample)</span></div>
+    <div class="stat"><strong>3</strong><span>Safety guides (sample)</span></div>
+  </div>
+</div></section>
+<section class="section alt"><div class="wrap">
+<div class="banner info" role="note"><span class="b-icon" aria-hidden="true">ℹ️</span><p>This website is for educational awareness only. It does not give personal medical advice and cannot check whether your medicine is expired. Always read the label and consult a pharmacist or healthcare professional if unsure.</p></div>
+</div></section>
+
+</div>
+<div class="pg" id="medicine">
+
+<section class="page-hero"><div class="wrap"><h1>Medicine Information</h1><p>General awareness about medicine forms, labels and packaging.</p></div></section>
+<section class="section"><div class="wrap">
+  <h2>Common medicine categories</h2>
+  <div class="grid">
+      <article class="card"><div class="icon" aria-hidden="true">💊</div><h3>Tablets</h3><p>Solid medicines made by compressing powder into a shape. Check each strip for printed dates.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">🟦</div><h3>Capsules</h3><p>Medicines enclosed in a soft or hard shell. Keep them in the pack they came in.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">🧴</div><h3>Syrups</h3><p>Liquid medicines in bottles. Some labels give a separate time limit after opening, so read the label.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">🧪</div><h3>Ointments</h3><p>Medicines for the skin in tubes or jars. Check the tube crimp or box for dates.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">👁️</div><h3>Eye drops</h3><p>Sterile liquid medicines. Labels may state how long they can be used once opened.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">📦</div><h3>Other forms</h3><p>Medicines come in many other forms. The label always carries the key information.</p></article>
+  </div>
+</div></section>
+<section class="section alt"><div class="wrap">
+  <h2>Medicine label reading guide</h2>
+  <div class="split">
+    <div class="sample" role="img" aria-label="Illustration of a medicine label">
+      <p class="sample-tag">Illustration only</p>
+      <p><strong>Product name:</strong> Sample Tablets</p>
+      <p><strong>Batch No.:</strong> AB1234</p>
+      <p><strong>Mfg. Date:</strong> 03/2025</p>
+      <p><strong>Exp. Date:</strong> 02/2027</p>
+      <p><strong>Storage:</strong> Store in a cool, dry place</p>
+    </div>
+    <ul class="tick">
+      <li><strong>Name:</strong> confirm it is the medicine you meant to pick up.</li>
+      <li><strong>Manufacturing and expiry dates:</strong> usually printed on the strip, bottle, tube or outer box, sometimes stamped.</li>
+      <li><strong>Batch number:</strong> a code that identifies the production batch so the manufacturer can trace it.</li>
+      <li><strong>Storage instructions:</strong> follow what the label says, such as temperature or protection from light.</li>
+    </ul>
+  </div>
+</div></section>
+<section class="section"><div class="wrap">
+  <h2>Packaging awareness</h2>
+  <ul class="tick">
+    <li>Check that the outer box and inner pack are intact and not torn.</li>
+    <li>Keep the leaflet, which carries the official product information.</li>
+    <li>Do not rely on loose tablets without a label.</li>
+    <li>Buy from licensed pharmacies.</li>
+  </ul>
+<div class="banner info" role="note"><span class="b-icon" aria-hidden="true">ℹ️</span><p>This page gives general information only. It does not recommend any medicine. Ask a pharmacist or doctor about your own medicines.</p></div>
+</div></section>
+
+</div>
+<div class="pg" id="expiry">
+
+<section class="page-hero"><div class="wrap"><h1>Expiry Date Awareness</h1><p>Learn what an expiry date means and how to find it on the pack.</p></div></section>
+<section class="section"><div class="wrap">
+  <h2>What is a medicine expiry date?</h2>
+  <p>The expiry date is the date up to which the manufacturer guarantees the quality and safety of an unopened medicine stored as directed. It is printed on the packaging.</p>
+  <h2>Why it matters</h2>
+  <p>After the expiry date the manufacturer can no longer confirm that the medicine will work as intended, so it should not be used. Medicines should be checked before every use.</p>
+</div></section>
+<section class="section alt"><div class="wrap">
+  <h2>Manufacturing date and expiry date</h2>
+  <div class="grid two">
+    <article class="card"><div class="icon" aria-hidden="true">🏭</div><h3>Manufacturing date (Mfg.)</h3><p>The date the batch was made. It shows when production happened and is not a date to stop using the medicine.</p></article>
+    <article class="card"><div class="icon" aria-hidden="true">📅</div><h3>Expiry date (Exp.)</h3><p>The date after which the medicine should not be used. This is the date to check before use.</p></article>
+  </div>
+</div></section>
+<section class="section"><div class="wrap">
+  <h2>Common expiry label formats</h2>
+  <p class="note">Examples below are illustrations. Always read the explanation on your own pack.</p>
+  <div class="grid">
+    <div class="sample"><p class="sample-tag">Illustration</p><p><strong>Exp. 02/2027</strong></p><p>Month and year format. It is commonly understood as valid until the end of that month, but check the pack or ask a pharmacist.</p></div>
+    <div class="sample"><p class="sample-tag">Illustration</p><p><strong>EXP 15-02-2027</strong></p><p>Full date format with day, month and year.</p></div>
+    <div class="sample"><p class="sample-tag">Illustration</p><p><strong>Use before Feb 2027</strong></p><p>Written wording in place of a short code.</p></div>
+  </div>
+</div></section>
+<section class="section alt"><div class="wrap">
+  <h2>Medicine expiry awareness checklist</h2>
+  <ul class="tick">
+    <li>Find the expiry date on the pack before using.</li>
+    <li>Check the outer box and inner pack for damage.</li>
+    <li>Check that the label is readable.</li>
+    <li>Read any note about use after opening.</li>
+    <li>Check household medicines regularly.</li>
+    <li>Ask a pharmacist when the date is unclear.</li>
+  </ul>
+<div class="banner warn" role="note"><span class="b-icon" aria-hidden="true">⚠️</span><p><strong>Do not use expired medicines.</strong> Ask a pharmacist about uncertain or damaged products.</p></div>
+</div></section>
+
+</div>
+<div class="pg" id="storage">
+
+<section class="page-hero"><div class="wrap"><h1>Safe Medicine Storage</h1><p>Good storage helps medicines stay in the condition the maker intended.</p></div></section>
+<section class="section"><div class="wrap">
+  <h2>Why storage matters</h2>
+  <p>Heat, moisture and sunlight can affect some medicines, and easy access can put children at risk. Storing medicines carefully supports safety.</p>
+  <div class="grid">
+      <article class="card"><div class="icon" aria-hidden="true">📦</div><h3>Original packaging</h3><p>Keep medicines in the pack they came in so the label and leaflet stay with them.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">🧒</div><h3>Away from children</h3><p>Store medicines out of sight and reach of children, ideally in a high or locked place.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">🌡️</div><h3>Avoid excess heat</h3><p>Do not leave medicines in hot places such as a parked car.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">💧</div><h3>Avoid moisture</h3><p>Bathrooms can be humid, so choose a dry place.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">☀️</div><h3>Avoid sunlight</h3><p>Keep medicines away from direct sunlight unless the label says otherwise.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">🏷️</div><h3>Follow the label</h3><p>Storage instructions on the pack come first.</p></article>
+  </div>
+</div></section>
+<section class="section alt"><div class="wrap">
+  <h2>Refrigeration instructions</h2>
+  <p>Some products state that they should be kept in a refrigerator. Follow the label for those. Do not guess if the label does not say; ask a pharmacist.</p>
+<div class="banner warn" role="note"><span class="b-icon" aria-hidden="true">⚠️</span><p>Keep all medicines away from children. If a child may have swallowed a medicine, contact your local emergency or poison information service immediately.</p></div>
+</div></section>
+
+</div>
+<div class="pg" id="disposal">
+
+<section class="page-hero"><div class="wrap"><h1>Expired Medicine Disposal</h1><p>Responsible disposal protects people and the environment.</p></div></section>
+<section class="section"><div class="wrap">
+  <h2>Why improper disposal is harmful</h2>
+  <ul class="tick">
+    <li>Medicines left at home can be taken by mistake or by children.</li>
+    <li>Medicine residues can reach soil and water when thrown away carelessly, affecting the environment.</li>
+    <li>Old medicines may be reused or shared by mistake.</li>
+  </ul>
+<div class="banner warn" role="note"><span class="b-icon" aria-hidden="true">🚫</span><p><strong>Do not flush medicines</strong> unless the official product guidance specifically instructs it. <strong>Do not reuse or share expired medicines.</strong></p></div>
+</div></section>
+<section class="section alt"><div class="wrap">
+  <h2>Expired medicine disposal guide</h2>
+  <div class="grid">
+      <article class="card"><div class="icon" aria-hidden="true">🏪</div><h3>Pharmacy take-back</h3><p>Ask your pharmacy whether it accepts expired medicines.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">🏛️</div><h3>Authorized collection</h3><p>Check with local health authorities for collection points or drives.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">📋</div><h3>Follow official guidance</h3><p>Use the instructions from your local authority or the product leaflet.</p></article>
+  </div>
+  <p class="note">Rules differ by country and city. Ask a pharmacist or local authority which options apply near you.</p>
+</div></section>
+<section class="section"><div class="wrap">
+  <h2>Environmental impact</h2>
+  <p>Disposing of medicines in the proper way helps keep water, soil and wildlife safe. Community collection programmes make this easier for everyone.</p>
+</div></section>
+
+</div>
+<div class="pg" id="awareness">
+
+<section class="page-hero"><div class="wrap"><h1>Health and Medicine Awareness</h1><p>Simple habits for responsible medicine use.</p></div></section>
+<section class="section"><div class="wrap">
+  <h2>Responsible medicine use</h2>
+  <div class="grid">
+      <article class="card"><div class="icon" aria-hidden="true">👓</div><h3>Read labels</h3><p>Labels carry the key information about your product.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">🚫</div><h3>Do not share prescriptions</h3><p>Prescription medicines are for the person they were prescribed to.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">🧒</div><h3>Keep out of reach</h3><p>Children should not be able to reach medicines.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">🤝</div><h3>Ask when in doubt</h3><p>Consult a doctor or pharmacist when you are unsure.</p></article>
+  </div>
+</div></section>
+<section class="section alt"><div class="wrap">
+  <h2>Common medicine safety mistakes</h2>
+  <ul class="tick">
+    <li>Not checking the expiry date.</li>
+    <li>Keeping medicines in hot, damp or sunny places.</li>
+    <li>Throwing away the original pack or leaflet.</li>
+    <li>Sharing prescription medicines with others.</li>
+    <li>Leaving medicines where children can reach them.</li>
+    <li>Flushing medicines without official guidance.</li>
+  </ul>
+</div></section>
+<section class="section"><div class="wrap">
+  <h2>Awareness articles</h2>
+  <div class="grid">
+    <article class="card"><h3>Make a label check a habit</h3><p>Reading the name and expiry date every time takes only seconds and builds a safe routine.</p></article>
+    <article class="card"><h3>Create a family medicine box</h3><p>Keep medicines together in a safe place, with their packs and leaflets, and look through them regularly.</p></article>
+    <article class="card"><h3>Look out for others</h3><p>Help older relatives check dates and read labels, and encourage them to ask a pharmacist when unsure.</p></article>
+  </div>
+</div></section>
+<section class="section alt"><div class="wrap">
+  <h2>Frequently asked questions</h2>
+      <details class="faq"><summary>Can this portal tell me if my medicine is safe?</summary><p>No. It only shares general awareness. Check the label and ask a pharmacist.</p></details>
+      <details class="faq"><summary>Where is the expiry date?</summary><p>Usually on the strip, bottle, tube or outer box. See the Expiry Awareness page.</p></details>
+      <details class="faq"><summary>What should I do if I'm unsure about a medicine?</summary><p>Ask a pharmacist or healthcare professional.</p></details>
+<p class="note">This portal does not diagnose conditions or give dosage or treatment advice.</p>
+</div></section>
+
+</div>
+<div class="pg" id="contact">
+
+<section class="page-hero"><div class="wrap"><h1>Contact and Feedback</h1><p>Share your thoughts about the portal.</p></div></section>
+<section class="section"><div class="wrap split">
+  <div>
+    <h2>Contact information</h2>
+    <p>Email: awareness.portal@example.com<br>Phone: +00 000 000 0000<br>Address: Department of CSE (sample details)</p>
+    <h2>Support information</h2>
+    <p>For questions about your own medicines, contact a pharmacist or healthcare professional. For emergencies, contact local emergency services.</p>
+  </div>
+  <form class="form" action="#" method="get">
+    <p class="note">This is a frontend-only practice form. Nothing is sent, saved or stored.</p>
+    <label for="name">Name</label><input id="name" type="text" placeholder="Your name">
+    <label for="email">Email</label><input id="email" type="email" placeholder="you@example.com">
+    <label for="subject">Subject</label><input id="subject" type="text" placeholder="Subject">
+    <label for="msg">Feedback</label><textarea id="msg" rows="5" placeholder="Your feedback"></textarea>
+    <button class="btn" type="submit">Submit</button>
+  </form>
+</div></section>
+<section class="section alt"><div class="wrap">
+  <h2>Frequently asked questions</h2>
+      <details class="faq"><summary>Is my feedback saved?</summary><p>No. This form is a front-end design only and does not send or store information.</p></details>
+      <details class="faq"><summary>Can you recommend a medicine?</summary><p>No. The portal is educational. Ask a pharmacist or doctor.</p></details>
+</div></section>
+
+</div>
+</main>
+
+<!-- Site footer (same on every page) -->
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <section>
+      <h2>Medicine Expiry Awareness Portal</h2>
+      <p>An educational B.Tech CSE mini project. It shares general medicine safety awareness and does not replace advice from a doctor or pharmacist.</p>
+    </section>
+    <nav aria-label="Footer navigation">
+      <h2>Pages</h2>
+      <ul>
+        <li><a href="#home">Home</a></li><li><a href="#medicine">Medicine Information</a></li><li><a href="#expiry">Expiry Awareness</a></li><li><a href="#storage">Safe Storage</a></li><li><a href="#disposal">Medicine Disposal</a></li><li><a href="#awareness">Health Awareness</a></li><li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </nav>
+    <section>
+      <h2>Contact</h2>
+      <p>Email: awareness.portal@gmail.com<br>Phone: +91 8068035672<br>Department of CSE </p>
+    </section>
+  </div>
+  <p class="copy">&copy; 2026 Medicine Expiry Awareness Portal. For education only.</p>
+</footer>
+</body></html>
